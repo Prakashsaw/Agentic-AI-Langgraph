@@ -46,8 +46,9 @@ graph.add_edge('llm_qa', END)
 workflow = graph.compile()
 
 # execute
-
-initial_state = {'question': 'Whos won the 2025 Mens Cricket Champions Trophy?'}
+# Take input from user via terminal and pass it as initial state to the workflow
+user_input = input("Please enter your question: ")
+initial_state = {'question': user_input}
 
 final_state = workflow.invoke(initial_state)
 
